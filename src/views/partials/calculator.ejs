@@ -1,0 +1,35 @@
+<button class="calc-fab" type="button" data-sheet="calculator" aria-label="Open calculator">
+  <%- include('icon', { name: 'calculator' }) %>
+</button>
+
+<dialog class="sheet" id="sheet-calculator" aria-labelledby="calculator-title">
+  <div class="sheet-panel calc">
+    <header class="sheet-head">
+      <h2 id="calculator-title">Calculator</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Close"><%- include('icon', { name: 'close' }) %></button>
+    </header>
+    <div class="calc-screen">
+      <span class="calc-expr" data-calc="expr">0</span>
+      <output class="calc-answer" data-calc="answer">R0.00</output>
+      <span class="calc-total" data-calc="total"></span>
+    </div>
+    <div class="calc-keys">
+      <%
+        const KEYS = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', '.', '⌫', '+'];
+        const SPOKEN = { '÷': 'Divide', '×': 'Times', '−': 'Minus', '+': 'Plus', '⌫': 'Delete last', '.': 'Point' };
+        KEYS.forEach((key) => {
+      %><button class="calc-key<%= '÷×−+'.includes(key) ? ' is-op' : '' %>" type="button" data-key="<%= key %>" aria-label="<%= SPOKEN[key] || key %>"><%= key %></button><% }) %>
+      <button class="calc-key is-wide" type="button" data-key="C">Clear</button>
+      <button class="calc-key is-wide is-equals" type="button" data-key="=" aria-label="Equals">=</button>
+    </div>
+    <div class="calc-save">
+      <label class="field">
+        <span>Put it on</span>
+        <select data-calc="item"></select>
+      </label>
+      <button class="btn" type="button" data-calc="save" disabled>Save price</button>
+    </div>
+    <p class="small" data-calc="note" role="status"></p>
+  </div>
+</dialog>
+<script src="/static/js/calculator.js" defer></script>

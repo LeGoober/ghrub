@@ -2333,6 +2333,106 @@ dialog.sheet[open] .sheet-panel {
   gap: var(--s3);
 }
 
+/* ---------------------------------------------------------- calculator --- */
+
+.calc-fab {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s4));
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-3);
+  cursor: pointer;
+}
+
+.calc {
+  gap: var(--s3);
+}
+
+.calc-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-expr {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: right;
+  color: var(--muted);
+}
+
+.calc-answer {
+  font-size: var(--t-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.calc-total {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+
+.calc-total.is-over {
+  color: var(--over);
+}
+
+.calc-keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s2);
+}
+
+.calc-key {
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-lg);
+  font-weight: 600;
+  cursor: pointer;
+  /* Fast repeated taps must not zoom the page. */
+  touch-action: manipulation;
+}
+
+.calc-key:active {
+  background: var(--surface-3);
+}
+
+.calc-key.is-op {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.calc-key.is-wide {
+  grid-column: span 2;
+}
+
+.calc-key.is-equals {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.calc-save {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s2);
+}
+
 /* ------------------------------------------------------------ messages --- */
 
 .error {
