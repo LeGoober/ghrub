@@ -98,7 +98,7 @@ docs before automating on it).
 | `NODE_ENV` | render.yaml | `production` |
 | `ENABLE_LLM` | render.yaml | `false` in MVP; gates M5 LLM feature |
 | `ANTHROPIC_API_KEY` | secret (only if `ENABLE_LLM=true`) | latest Claude model |
-| `GHRUB_PASSPHRASE` | secret (optional) | simple shared-secret gate |
+| `GHRUB_PASSPHRASE` | secret (**required in production**) | the one passphrase in front of the app; without it a deployed ghrub stays locked (`src/lib/gate.js`) |
 | `RENDER_API_KEY` | GitHub secret | CI → Render deploy (render-deploy-action) |
 | `RENDER_SERVICE_ID_STAGING` / `_PRODUCTION` | GitHub secret | which Render service each branch deploys |
 
