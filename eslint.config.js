@@ -52,6 +52,8 @@ export default [
         navigator: 'readonly',
         Image: 'readonly',
         createImageBitmap: 'readonly',
+        Option: 'readonly',
+        setTimeout: 'readonly',
       },
     },
   },

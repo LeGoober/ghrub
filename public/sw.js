@@ -19,7 +19,7 @@
 // the browser install a new worker at all, and activate() then drops the old
 // cache — v1 was never bumped after the mobile rebuild, so installed copies
 // kept serving the pre-mobile stylesheet.
-const CACHE = 'ghrub-shell-v3';
+const CACHE = 'ghrub-shell-v4';
 const SHELL = [
   '/static/css/app.css',
   '/static/icon.svg',
