@@ -40,7 +40,7 @@ services:
       - key: ENABLE_LLM
         value: "false"
       - key: GHRUB_PASSPHRASE
-        sync: false # set in the Render dashboard if you want a simple gate
+        sync: false # required: without it the deployed app stays locked
       - key: ANTHROPIC_API_KEY
         sync: false # only needed when ENABLE_LLM=true (M5)
 

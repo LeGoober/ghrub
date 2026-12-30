@@ -2633,3 +2633,18 @@ dialog.sheet[open] .sheet-panel {
     padding-bottom: 4px;
   }
 }
+
+/* The passphrase screen (views/unlock.ejs). */
+.unlock form {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.unlock .btn {
+  width: 100%;
+}
+.unlock-error {
+  margin: 0;
+  color: var(--danger, #c0392b);
+  font-weight: 600;
+}

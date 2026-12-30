@@ -105,6 +105,7 @@ jobs:
           # runner's localhost; it also publishes 3000 directly, hence no -p.
           docker run -d --name ghrub-smoke --network host \
             -e DATABASE_URL=postgres://postgres:postgres@localhost:5432/postgres \
+            -e GHRUB_PASSPHRASE=ci-smoke \
             ghrub:ci
 
           ready=""
@@ -121,9 +122,19 @@ jobs:
 
           # /healthz is deliberately DB-free (it is Render's health check), so it
           # sails straight past a broken database layer. These routes query Postgres.
-          curl -fsS http://localhost:3000/ >/dev/null
-          curl -fsS http://localhost:3000/trips >/dev/null
-          curl -fsS http://localhost:3000/history >/dev/null
+          # They sit behind the passphrase (src/lib/gate.js), so unlock first and
+          # require a 200: a locked page redirects, which `curl -f` counts as a pass.
+          curl -fsS -c ghrub-smoke.jar --data-urlencode passphrase=ci-smoke \
+            http://localhost:3000/unlock >/dev/null
+          for page in / /trips /history; do
+            status=$(curl -sS -b ghrub-smoke.jar -o /dev/null -w '%{http_code}' "http://localhost:3000$page")
+            if [ "$status" != "200" ]; then
+              echo "::error::$page answered $status, expected 200"
+              docker logs ghrub-smoke || true
+              docker rm -f ghrub-smoke >/dev/null 2>&1 || true
+              exit 1
+            fi
+          done
 
           running=$(docker inspect -f '{{.State.Running}}' ghrub-smoke)
           code=$(docker inspect -f '{{.State.ExitCode}}' ghrub-smoke)

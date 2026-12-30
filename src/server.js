@@ -2,6 +2,7 @@ import express from 'express';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createDatabase } from './db/repo.js';
+import { passphraseGate } from './lib/gate.js';
 import { tripsRouter } from './routes/trips.js';
 import { historyRouter } from './routes/history.js';
 import { storesRouter } from './routes/stores.js';
@@ -18,10 +19,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
  * throwaway database has to be awaited rather than constructed inline.
  *
  * @param {object} [db] repository; defaults to a throwaway in-memory DB for tests.
+ * @param {{passphrase?: string, production?: boolean}} [lock] see lib/gate.js.
  */
-export async function createApp(db) {
+export async function createApp(db, lock = {}) {
   const database = db ?? (await createDatabase(':memory:'));
   const app = express();
+  app.set('trust proxy', 1); // Render ends https in front of us; the cookie needs to know
 
   app.use(express.urlencoded({ extended: true }));
   app.use(express.json());
@@ -59,6 +62,9 @@ export async function createApp(db) {
     res.sendFile(path.join(publicDir, 'manifest.webmanifest'))
   );
 
+  // Everything below holds personal data, so it sits behind the passphrase.
+  app.use(passphraseGate(lock));
+
   app.use('/', historyRouter(database));
   app.use('/', storesRouter(database));
   app.use('/', kitchenRouter(database));
@@ -93,7 +99,10 @@ const isMain = process.argv[1] === fileURLToPath(import.meta.url);
 if (isMain) {
   // Connects to DATABASE_URL (Neon in production) and migrates on boot if needed.
   const db = await createDatabase();
-  const app = await createApp(db);
+  const app = await createApp(db, {
+    passphrase: process.env.GHRUB_PASSPHRASE,
+    production: process.env.NODE_ENV === 'production',
+  });
   const port = process.env.PORT || 3000;
   app.listen(port, () => {
     console.log(`ghrub listening on http://localhost:${port}`);
